@@ -24,7 +24,7 @@
     "url": "git+https://github.com/iobroker-community-adapters/ioBroker.worx.git"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.3.2",

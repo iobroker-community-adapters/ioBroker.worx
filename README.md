@@ -46,9 +46,8 @@ The adapter can control the mower and you can change config params like mowtimes
 ## Changelog
 
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
+- (copilot) Adapter requires node.js >= 22.22.2 now
 
-- (copilot) Adapter requires node.js >= 22 now
 - (Lucky-ESA) MQTT connection status display fixed
 - (Lucky-ESA) NearLink module added to Vision Cloud
 - (Lucky-ESA) Objects from Protocol 1 changed to read-only
