@@ -52,6 +52,7 @@ The adapter can control the mower and you can change config params like mowtimes
 - (Lucky-ESA) MQTT connection status display fixed
 - (Lucky-ESA) NearLink module added to Vision Cloud
 - (Lucky-ESA) Objects from Protocol 1 changed to read-only
+* (GermanBluefox) Missing parent objects under product and rawMqtt are created (#1187)
 
 ### 3.3.0 (2026-04-12)
 
