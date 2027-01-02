@@ -162,6 +162,7 @@ class Worx extends utils.Adapter {
         this.createActivity = helper.createActivity;
         this.setStates = helper.setStates;
         this.cleanupRaw = helper.cleanupRaw;
+        this.createParentChannels = helper.createParentChannels;
         this.createDataPoint = helper.createDataPoint;
         this.createMqttData = helper.createMqttData;
         this.checkObjects = helper.checkObjects;
@@ -922,6 +923,7 @@ class Worx extends utils.Adapter {
                         delete new_data.last_status.timestamp;
                     }
                     this.last_update_connection(device.serial_number, 1);
+                    await this.createParentChannels(`${device.serial_number}.rawMqtt`, new_data);
                     this.json2iob.parse(`${device.serial_number}.rawMqtt`, new_data, {
                         forceIndex: true,
                         preferedArrayName: "",
@@ -979,6 +981,7 @@ class Worx extends utils.Adapter {
                 for (const sl of products) {
                     if (sl && sl.id && sl.id === productID) {
                         this.log.info(`Create product folder and states for ${sl.code}`);
+                        await this.createParentChannels(`${mower.serial_number}.product`, sl);
                         this.json2iob.parse(`${mower.serial_number}.product`, sl, {
                             write: false,
                             forceIndex: true,
@@ -1684,6 +1687,7 @@ class Worx extends utils.Adapter {
                     if (new_data.last_status && new_data.last_status.timestamp != null) {
                         delete new_data.last_status.timestamp;
                     }
+                    await this.createParentChannels(`${device.serial_number}.rawMqtt`, new_data);
                     this.json2iob.parse(`${device.serial_number}.rawMqtt`, new_data, {
                         forceIndex: true,
                         preferedArrayName: "",
@@ -1813,6 +1817,7 @@ class Worx extends utils.Adapter {
                             delete new_data.last_status.timestamp;
                         }
                         this.last_update_connection(device.serial_number, 1);
+                        await this.createParentChannels(`${device.serial_number}.${element.path}`, new_data);
                         this.json2iob.parse(`${device.serial_number}.${element.path}`, new_data, {
                             forceIndex: forceIndex,
                             preferedArrayName: preferedArrayName,
@@ -2485,6 +2490,7 @@ class Worx extends utils.Adapter {
                     }
                     await this.setStates(mower);
                     const new_mower = await this.cleanupRaw(mower);
+                    await this.createParentChannels(`${mower.serial_number}.rawMqtt`, new_mower);
                     this.json2iob.parse(`${mower.serial_number}.rawMqtt`, new_mower, {
                         forceIndex: true,
                         preferedArrayName: "",
@@ -4184,6 +4190,7 @@ class Worx extends utils.Adapter {
         }
         if (check && check["serial_number"] != null) {
             const new_data = await this.cleanupRaw(check);
+            await this.createParentChannels(`${check["serial_number"]}.rawMqtt`, new_data);
             this.json2iob.parse(`${check["serial_number"]}.rawMqtt`, new_data, {
                 forceIndex: true,
                 preferedArrayName: "",
